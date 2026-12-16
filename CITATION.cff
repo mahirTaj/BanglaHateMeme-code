@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite the paper."
+title: "BanglaHateMeme: A Multimodal Benchmark for Fine-Grained Hate Speech Detection in Bangla Memes"
+type: software
+license: MIT
+authors:
+  - family-names: Rahman
+    given-names: Mahir Tajwar
+    orcid: "https://orcid.org/0009-0007-5919-7409"
+    affiliation: "BRAC University"
+  - family-names: Safin
+    given-names: Mohd Tashwaruddin
+    affiliation: "BRAC University"
+  - family-names: Afnan
+    given-names: Nafiur Rahman
+    affiliation: "BRAC University"
+  - family-names: Mahir
+    given-names: Asiful Islam
+    affiliation: "BRAC University"
+  - family-names: Saquib
+    given-names: Mohammad Shadmaan
+    affiliation: "BRAC University"
+  - family-names: Farhan
+    given-names: Niloy
+    affiliation: "BRAC University"
+  - family-names: Sadeque
+    given-names: Farig
+    affiliation: "BRAC University"
+# After publication: add `doi:` and `preferred-citation:` for the Array article, and the Zenodo DOI as `identifiers`.

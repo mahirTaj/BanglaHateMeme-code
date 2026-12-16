@@ -1,0 +1,21 @@
+# --- Install order matters on Blackwell (RTX 5090 32GB AND RTX Pro 6000 96GB, sm_120) ---
+# Works the same under WSL2 (Ubuntu) and native Ubuntu.
+# 1) Install a CUDA 12.8 PyTorch build FIRST (see README), then:
+#        pip install -r requirements.txt
+#
+# Pins are minimums known to support Blackwell + Qwen3-VL vision SFT.
+
+unsloth>=2025.10.1
+unsloth_zoo>=2025.10.1
+transformers>=4.57.0
+trl>=0.12.0
+peft>=0.14.0
+accelerate>=1.1.0
+bitsandbytes>=0.45.0
+datasets>=3.0.0
+scikit-learn>=1.4.0
+pandas>=2.1.0
+pyarrow>=15.0.0
+pillow>=10.2.0
+sentencepiece
+protobuf

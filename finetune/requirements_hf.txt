@@ -1,0 +1,46 @@
+# ===========================================================================
+# SECOND TRACK — InternVL3 / Phi-4-multimodal via HuggingFace + PEFT.
+# Install in a SEPARATE virtualenv from the Unsloth track (requirements.txt):
+# these models pin different transformers versions than the Unsloth stack, and
+# mixing them in one env is the #1 cause of "runs on my other model but not this
+# one" breakage.
+#
+#   python3 -m venv .venv-hf && source .venv-hf/bin/activate
+#   pip install --upgrade pip
+#   # 1) CUDA 12.8 PyTorch FIRST (Blackwell), same as the other track:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   # 2) then this file:
+#   pip install -r requirements_hf.txt
+# ===========================================================================
+
+# InternVL3-14B (transformers-native "-hf" repo) needs a recent transformers.
+# Phi-4-multimodal historically pinned an OLDER transformers (~4.48.x); if the
+# Phi-4 remote code errors on import with the version below, make a THIRD venv
+# for Phi-4 with `pip install "transformers==4.48.2"` and keep this one for
+# InternVL3. See README "Second track: version conflicts".
+transformers>=4.52.0
+accelerate>=1.1.0
+peft>=0.14.0
+bitsandbytes>=0.45.0        # 4-bit QLoRA (InternVL3)
+datasets>=3.0.0
+scikit-learn>=1.4.0
+pandas>=2.1.0
+pyarrow>=15.0.0
+pillow>=10.2.0
+
+# InternVL vision stack
+timm>=1.0.0
+einops
+einops-exts
+
+# Phi-4-multimodal remote code deps
+scipy
+soundfile                    # imported by Phi-4-MM even for vision-only use
+backoff
+peft                         # (also above) Phi-4-MM uses its built-in LoRA
+sentencepiece
+protobuf
+
+# Optional but strongly recommended for Phi-4-MM speed (needs a matching CUDA
+# toolchain to build); the handler falls back to SDPA if it is absent:
+# flash-attn>=2.6.0

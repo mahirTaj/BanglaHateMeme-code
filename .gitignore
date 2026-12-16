@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv*/
+data/
+checkpoints/
+outputs/
+results*/
+*.pth
+*.safetensors
+*.gguf
+.env
+*.log
+.DS_Store
